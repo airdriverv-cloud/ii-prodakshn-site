@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виктор Акишин — сайты, SEO и ИИ-контент | ИИ-продакшн</title>
+<meta name="description" content="Виктор Акишин: сайты, SEO и контент в одну систему. Проект «ИИ-продакшн» — аудиокнига из готового текста под ключ.">
+<style>
+  :root{
+    --ink:#12161c; --ink-2:#1b222c; --paper:#f6f3ec; --paper-2:#efeae0;
+    --muted:#5d6672; --line:#d9d2c4; --accent:#c8602a; --accent-2:#e8a13c;
+    --ok:#2f7d5b; --radius:18px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+  .nav-links{display:flex;gap:22px;font-size:14.5px}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;
+    border-radius:999px;font-weight:650;text-decoration:none;border:1px solid transparent;transition:.18s ease}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#000;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-light{background:#fff;color:var(--ink)}
+  .btn-light:hover{transform:translateY(-1px)}
+  .hero{padding:76px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+  h1{font-size:clamp(34px,5.4vw,62px);line-height:1.06;letter-spacing:-.025em;margin:0 0 22px;max-width:940px}
+  .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:760px;margin:0 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line)}
+  .stat{padding:22px 24px 22px 0}
+  .stat+.stat{border-left:1px solid var(--line);padding-left:24px}
+  .stat b{display:block;font-size:24px;letter-spacing:-.02em}
+  .stat span{font-size:14px;color:var(--muted)}
+  section{padding:72px 0}
+  .section-alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+  .section-intro{color:var(--muted);max-width:700px;margin:0 0 36px;font-size:17px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+    background:var(--paper-2);font-weight:800;font-size:14px;color:var(--accent);margin-bottom:16px}
+  .card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .product{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+  .product .card{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .product .card h3{color:#fff}
+  .product .card p{color:#c9cfd8}
+  .price-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .price-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;
+    background:rgba(255,255,255,.06);border-radius:12px;font-size:15px}
+  .price-list b{white-space:nowrap;color:#fff}
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{position:relative;padding:18px 20px 18px 62px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:30px;height:30px;
+    border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .step b{display:block;margin-bottom:2px}
+  .step span{color:var(--muted);font-size:14.5px}
+  .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .doc-link{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;text-decoration:none;transition:.18s ease}
+  .doc-link:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,22,28,.08)}
+  .doc-link small{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+  .doc-link strong{font-size:18px}
+  .doc-link span{color:var(--muted);font-size:14.5px}
+  .doc-link em{margin-top:8px;font-style:normal;font-weight:650;font-size:14px;color:var(--ink)}
+  .note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent-2);padding:2px 0 2px 14px;margin-top:26px}
+  .contact-box{background:var(--ink);color:#fff;border-radius:26px;padding:44px;display:flex;
+    align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .contact-box h2{margin-bottom:8px}
+  .contact-box p{margin:0;color:#c9cfd8;max-width:640px}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:13.5px}
+  .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  code{font-size:12.5px;background:var(--paper-2);padding:2px 6px;border-radius:6px}
+  @media (max-width:900px){
+    .product{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .docs{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .stat+.stat{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    .hero{padding:48px 0 36px}
+    section{padding:52px 0}
+    .contact-box{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">ВА</span> Виктор Акишин</a>
+    <nav class="nav-links" aria-label="Навигация">
+      <a href="#services">Чем помогаю</a>
+      <a href="#product">ИИ-продакшн</a>
+      <a href="#docs">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-primary" href="https://t.me/Airdriver" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Сайты · SEO · ИИ-контент</div>
+    <h1>Превращаю сайт из витрины в путь к заявке</h1>
+    <p class="lead">Меня зовут Виктор Акишин. Нахожу, где сайт теряет клиентов, и собираю сайт, поиск,
+      контент и аналитику в одну рабочую систему. А ещё делаю аудиокниги из готового текста — проект
+      «ИИ-продакшн».</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#product">Посмотреть «ИИ-продакшн»</a>
+      <a class="btn btn-ghost" href="#docs">Открыть проекты</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Система, а не набор услуг</b><span>сайт, SEO, контент и аналитика связаны одной задачей</span></div>
+      <div class="stat"><b>2 продукта</b><span>диагностика сайта и аудиокнига под ключ</span></div>
+      <div class="stat"><b>Оренбург · онлайн</b><span>малый и средний бизнес, эксперты</span></div>
+    </div>
+  </div>
+
+  <section id="services" class="section-alt">
+    <div class="wrap">
+      <h2>Чем помогаю</h2>
+      <p class="section-intro">Работа начинается с вопроса «где именно вы теряете клиентов?» и заканчивается
+        понятным планом и измеримым изменением.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Сайты, которые приводят заявки</h3>
+          <p>Диагностика потерь, структура, первый экран, тексты и сборка. Не «просто сайт», а путь
+            от первого визита до обращения.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>SEO и видимость</h3>
+          <p>Аудит, семантика, технические ошибки, контент под спрос. Цель — быть там, где клиент уже
+            ищет решение.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>ИИ в маркетинге и контенте</h3>
+          <p>Аудиокниги из текста, контент для сайтов и соцсетей, автоматизация рутины. ИИ как
+            инструмент, а не самоцель.</p>
+        </div>
+      </div>
+      <p class="note">Формула работы: <b>найти потерю → собрать систему → показать результат.</b>
+        Публичных кейсов с цифрами пока мало — это честно указано в бренд-платформе ниже.</p>
+    </div>
+  </section>
+
+  <section id="product">
+    <div class="wrap">
+      <h2>«ИИ-продакшн»: ваш текст → аудиокнига</h2>
+      <p class="section-intro">Аудиокнига, которую не стыдно включить читателю. Для авторов самиздата
+        на Литрес и Author.Today: присылаете фрагмент, получаете две версии звука — сырой синтез и доводку.</p>
+      <div class="product">
+        <div class="steps">
+          <div class="step"><b>Бесплатный шаг — 60 секунд вашей книги</b>
+            <span>400–600 знаков текста → за 1 рабочий день два файла: сырой синтез и доводка. Слышно разницу до оплаты.</span></div>
+          <div class="step"><b>Первая глава — 690 ₽ после приёмки</b>
+            <span>Проверяете результат на одном куске и решаете, идти ли дальше. Сумма входит в стоимость книги.</span></div>
+          <div class="step"><b>Книга под ключ</b>
+            <span>Главы, словарь ударений, ровная громкость, mp3 + m4b, QA-отчёт и пакет под требования площадки.</span></div>
+          <div class="step"><b>Приёмка и публикация</b>
+            <span>Помогаю подготовить файлы под Литрес и Author.Today, чтобы автора не остановила модерация.</span></div>
+        </div>
+        <div class="card">
+          <h3>Цены</h3>
+          <p>Прозрачно и до старта. Цены — рабочая гипотеза, а не подтверждённые продажами цифры.</p>
+          <ul class="price-list">
+            <li><span>60 секунд текста</span><b>0 ₽</b></li>
+            <li><span>Первая глава после приёмки</span><b>690 ₽</b></li>
+            <li><span>Книга до 1 часа</span><b>1 500 ₽</b></li>
+            <li><span>Книга до 3 часов</span><b>3 900 ₽</b></li>
+            <li><span>Книга до 8 часов</span><b>8 900 ₽</b></li>
+          </ul>
+          <p style="margin-top:18px">Пришлите 400–600 знаков в Telegram — вернусь с двумя версиями звука.</p>
+          <p style="margin-top:14px"><a class="btn btn-light" href="https://t.me/Airdriver" target="_blank" rel="noopener">Прислать фрагмент</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs" class="section-alt">
+    <div class="wrap">
+      <h2>Мои проекты и документы</h2>
+      <p class="section-intro">Не презентации ради, а рабочие материалы: бренд-платформа, исследования
+        аудитории и конкурентов, продуктовая упаковка. Все страницы открываются прямо здесь.</p>
+      <div class="docs">
+        <a class="doc-link" href="docs/01-brand-platform.html">
+          <small>Документ 01</small>
+          <strong>Бренд-платформа</strong>
+          <span>Виктор Акишин — сайты, SEO, контент: суть бренда, миссия, позиционирование, голос.</span>
+          <em>Открыть →</em>
+        </a>
+        <a class="doc-link" href="docs/02-audience.html">
+          <small>Документ 02</small>
+          <strong>Анализ аудитории</strong>
+          <span>Сегменты, боли, возражения, сценарии выбора и что из этого следует для продукта.</span>
+          <em>Открыть →</em>
+        </a>
+        <a class="doc-link" href="docs/03-competitors.html">
+          <small>Документ 03</small>
+          <strong>Анализ конкурентов</strong>
+          <span>Кто ещё решает задачу, чем отличается предложение и где свободная ниша.</span>
+          <em>Открыть →</em>
+        </a>
+        <a class="doc-link" href="docs/04-product-packaging.html">
+          <small>Документ 04</small>
+          <strong>Продуктовая упаковка</strong>
+          <span>Линейка из четырёх ступеней, цены, первый экран, возражения и проверка гипотез.</span>
+          <em>Открыть →</em>
+        </a>
+      </div>
+      <p class="note">Сайт статический: HTML и CSS без сборки и внешних библиотек. Опубликован на
+        GitHub Pages — подробности в README репозитория.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Обсудим ваш проект?</h2>
+          <p>Напишите в Telegram: коротко о задаче — вернусь с планом первого шага. Или пришлите
+            фрагмент текста, если хотите послушать, как звучит ваша книга.</p>
+        </div>
+        <a class="btn btn-light" href="https://t.me/Airdriver" target="_blank" rel="noopener">Написать @Airdriver</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Виктор Акишин · сайты, SEO, ИИ-контент</span>
+    <span>Учебный проект: вёрстка и публикация · <code>GitHub Pages</code></span>
+  </div>
+</footer>
+
+</body>
+</html>
